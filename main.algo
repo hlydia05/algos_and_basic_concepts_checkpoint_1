@@ -1,0 +1,45 @@
+ALGORITHM sentence_analysis
+VAR
+    charCount : INTEGER := 0;
+    wordCount : INTEGER := 0;
+    vowelCount : INTEGER := 0;
+    i : INTEGER := 0;
+    sentence : STRING;
+    previousWasSpace : BOOLEAN := TRUE;
+BEGIN
+
+    // ensure that the sentence ends with a dot
+    REPEAT
+        Write("Enter a sentence ending with a dot: ");
+        Read(sentence);
+    UNTIL (sentence[sentence.length-1] == '.')
+
+    sentence = toLowerCase(sentence);   // ensure all lowercase for vowel check later
+
+    WHILE (i < sentence.length-1) DO   // we don't count the last character of sentence because we already know it's a dot
+
+        IF (sentence[i] == ' ') THEN
+            previousWasSpace = TRUE
+        ELSE
+            //character counter increments when we meet a character that is not a whitespace
+            charCount = charCount + 1
+
+            //word counter increments when we meet a character preceeded by a whitespace
+            IF (previousWasSpace == TRUE) THEN
+                wordCount = wordCount + 1
+                previousWasSpace = FALSE
+            END_IF
+
+            // vowel counter increments when we meet a vowel
+            IF (sentence[i] == 'a' OR sentence[i] == 'e' OR sentence[i] == 'i' OR sentence[i] == 'o' OR sentence[i] == 'u' OR sentence[i] == 'y') THEN
+                vowelCount = vowelCount + 1
+            END_IF
+        END_IF
+
+        i = i + 1
+    END_WHILE
+
+    Write("Number of characters: ", charCount)
+    Write("Number of words: ", wordCount)
+    Write("Number of vowels: ", vowelCount)
+END
